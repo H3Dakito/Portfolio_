@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille Tech — Portfolio BTS SIO SLAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-code me-2"></i>PORTFOLIO.SIO
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" id="nav-home"     href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-about"    href="about.html">À Propos</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-projects" href="projects.html">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-veille"   href="veille.html">Veille Tech</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-synthese" href="synthese.html">Tableau E4</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-contact"  href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <main class="py-5">
+        <div class="container">
+
+            <h2 class="display-5 fw-bold mb-3 text-center">
+                Ma <span class="text-gradient">Veille Technologique</span>
+            </h2>
+            <p class="text-center mb-5" style="color: var(--text-muted);">
+                Démarche obligatoire de recherche et de traitement d'informations sur les évolutions du secteur informatique.
+            </p>
+
+            <div class="row g-5">
+
+                <!-- ── Thème & Outils ── -->
+                <div class="col-lg-5">
+                    <div class="card-custom">
+                        <h3 class="fw-bold text-gradient mb-3">Mon Thème choisi :</h3>
+                        <h4 class="fw-bold mb-3">L'IA Générative &amp; les Copilotes de Code</h4>
+                        <p style="color: var(--text-muted);">
+                            Comment l'intégration des grands modèles de langage (LLMs) transforme le métier
+                            de développeur SLAM (Copilot, GPT-4, Llama) et soulève de nouveaux enjeux
+                            de sécurité et de propriété intellectuelle.
+                        </p>
+
+                        <hr style="border-color: var(--border-color);" class="my-4">
+
+                        <h5 class="fw-bold mb-3">Mes Outils de Veille :</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-dark p-2 border border-secondary">
+                                <i class="fa-solid fa-rss text-warning me-1"></i>Feedly / Flux RSS
+                            </span>
+                            <span class="badge bg-dark p-2 border border-secondary">
+                                <i class="fa-brands fa-medium me-1"></i>Medium
+                            </span>
+                            <span class="badge bg-dark p-2 border border-secondary">
+                                <i class="fa-brands fa-reddit text-danger me-1"></i>Reddit
+                            </span>
+                            <span class="badge bg-dark p-2 border border-secondary">
+                                <i class="fa-brands fa-github me-1"></i>GitHub Trends
+                            </span>
+                            <span class="badge bg-dark p-2 border border-secondary">
+                                <i class="fa-brands fa-youtube text-danger me-1"></i>YouTube Tech
+                            </span>
+                        </div>
+
+                        <hr style="border-color: var(--border-color);" class="my-4">
+
+                        <h5 class="fw-bold mb-3">Ma Méthode :</h5>
+                        <ol class="ps-3" style="color: var(--text-muted);">
+                            <li class="mb-2">Collecte hebdomadaire via flux RSS agrégés</li>
+                            <li class="mb-2">Lecture critique et sélection des sources fiables</li>
+                            <li class="mb-2">Synthèse mensuelle dans un journal de bord</li>
+                            <li>Partage des découvertes avec la classe</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- ── Synthèse des recherches ── -->
+                <div class="col-lg-7">
+                    <h3 class="fw-bold mb-4">
+                        <i class="fa-solid fa-newspaper me-2" style="color: var(--primary);"></i>Synthèse de mes recherches
+                    </h3>
+
+                    <div class="accordion" id="veilleAccordion">
+
+                        <div class="accordion-item bg-dark border-secondary mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-dark text-white border-0"
+                                        type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    <span class="text-gradient fw-bold me-2">#1</span>
+                                    La montée en puissance des assistants de code IA
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#veilleAccordion">
+                                <div class="accordion-body" style="color: var(--text-muted);">
+                                    <p>
+                                        Les outils comme <strong class="text-white">GitHub Copilot</strong> s'appuient
+                                        sur des modèles génératifs pré-entraînés pour accélérer l'écriture de
+                                        boilerplate-code et aider au refactoring. En SLAM, cela permet de
+                                        se concentrer sur l'architecture fonctionnelle globale.
+                                    </p>
+                                    <p class="mb-0">
+                                        <strong class="text-white">Sources :</strong> GitHub Blog, InfoQ, Blog OpenAI
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-dark border-secondary mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-dark text-white border-0"
+                                        type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    <span class="text-gradient fw-bold me-2">#2</span>
+                                    Les risques de sécurité (Injection &amp; vulnérabilités)
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#veilleAccordion">
+                                <div class="accordion-body" style="color: var(--text-muted);">
+                                    <p>
+                                        L'intégration aveugle de code auto-généré comporte des risques
+                                        (vulnérabilités de type injection SQL ou XSS). Le rôle du développeur
+                                        reste primordial pour valider, tester et auditer le code généré.
+                                    </p>
+                                    <p class="mb-0">
+                                        <strong class="text-white">Sources :</strong> OWASP, ANSSI, CVE Database
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-dark border-secondary mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-dark text-white border-0"
+                                        type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    <span class="text-gradient fw-bold me-2">#3</span>
+                                    La conformité légale et RGPD
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#veilleAccordion">
+                                <div class="accordion-body" style="color: var(--text-muted);">
+                                    <p>
+                                        Analyser la provenance du code d'entraînement des LLMs et l'envoi potentiel
+                                        de données confidentielles d'entreprises sur des serveurs tiers soulève
+                                        des questions importantes de conformité RGPD.
+                                    </p>
+                                    <p class="mb-0">
+                                        <strong class="text-white">Sources :</strong> CNIL, LegalTech Journal, Europa.eu
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-dark border-secondary">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-dark text-white border-0"
+                                        type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                    <span class="text-gradient fw-bold me-2">#4</span>
+                                    L'impact sur les métiers du développement
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#veilleAccordion">
+                                <div class="accordion-body" style="color: var(--text-muted);">
+                                    <p>
+                                        L'IA ne remplace pas le développeur mais modifie ses compétences nécessaires :
+                                        moins de code bas-niveau, davantage de prompt engineering, d'architecture
+                                        et de capacité à évaluer la qualité du code généré.
+                                    </p>
+                                    <p class="mb-0">
+                                        <strong class="text-white">Sources :</strong> Stack Overflow Survey 2024, IEEE, HackerNews
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div><!-- /accordion -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container text-center" style="color: var(--text-muted);">
+            <p class="mb-2">© 2026 — Ranya SIO. Tous droits réservés.</p>
+            <p class="small mb-0" style="color: #6b7280;">Créé dans le cadre de la préparation au BTS SIO option SLAM</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>setActiveNav('nav-veille');</script>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paul Losio — Portfolio BTS SIO SLAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #0e1016;
+      --bg2:      #13161f;
+      --bg3:      #1a1e2e;
+      --border:   #1f2437;
+      --accent:   #3b82f6;
+      --accent2:  #60a5fa;
+      --text:     #e2e8f0;
+      --muted:    #64748b;
+      --muted2:   #94a3b8;
+      --radius:   12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+
+    /* ════════════════════════════════
+       NAV
+    ════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(14,16,22,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      position: relative;
+    }
+
+    .nav-links a:hover { color: var(--text); background: var(--bg3); }
+    .nav-links a.active { color: var(--accent2); }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 14px; right: 14px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    /* ════════════════════════════════
+       SECTIONS
+    ════════════════════════════════ */
+    section {
+      padding: 100px 0 80px;
+      max-width: 860px;
+      margin: 0 auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    section:first-of-type { padding-top: 140px; }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+      margin-bottom: 40px;
+    }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    #accueil {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 80px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--accent2);
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .hero-name {
+      font-size: clamp(42px, 8vw, 72px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero-name .accent { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted2);
+      max-width: 520px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 11px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.15s, transform 0.1s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--muted2);
+      padding: 11px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      border: 1px solid var(--border);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--text); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ════════════════════════════════
+       À PROPOS
+    ════════════════════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-text p { color: var(--muted2); margin-bottom: 16px; }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .about-card-avatar {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .about-card h4 {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .about-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .about-info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .about-info-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    .about-info-item span:first-child { color: var(--accent); font-size: 13px; }
+
+    /* ════════════════════════════════
+       COMPÉTENCES
+    ════════════════════════════════ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .skill-icon {
+      width: 32px; height: 32px;
+      background: rgba(59,130,246,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .skill-card h4 { font-size: 13px; color: var(--text); }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--muted2);
+    }
+
+    /* ════════════════════════════════
+       PROJETS
+    ════════════════════════════════ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .project-thumb {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+
+    .project-body { padding: 18px 20px; }
+
+    .project-type {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .project-body h3 { font-size: 15px; color: var(--text); margin-bottom: 8px; }
+    .project-body p { font-size: 13px; color: var(--muted2); margin-bottom: 14px; line-height: 1.6; }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .project-stack { display: flex; gap: 5px; }
+
+    .project-link {
+      font-size: 12px;
+      color: var(--accent2);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .project-link:hover { color: #fff; }
+
+    /* ════════════════════════════════
+       VEILLE TECHNO
+    ════════════════════════════════ */
+    .veille-intro {
+      color: var(--muted2);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .veille-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .veille-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .veille-card:hover { border-color: var(--accent); }
+
+    .veille-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .veille-emoji { font-size: 22px; }
+
+    .veille-date {
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--bg3);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .veille-card h4 { font-size: 14px; color: var(--text); margin-bottom: 8px; }
+    .veille-card p { font-size: 12px; color: var(--muted2); line-height: 1.6; margin-bottom: 12px; }
+
+    .veille-source {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .veille-source::before {
+      content: '';
+      display: inline-block;
+      width: 5px; height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    /* Stats veille */
+    .veille-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .vstat {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .vstat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent2);
+      display: block;
+    }
+
+    .vstat-label { font-size: 11px; color: var(--muted); }
+
+    /* ════════════════════════════════
+       CONTACT
+    ════════════════════════════════ */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-intro h3 {
+      font-size: 22px;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-intro p { color: var(--muted2); margin-bottom: 24px; font-size: 14px; }
+
+    .contact-links { display: flex; flex-direction: column; gap: 10px; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--muted2);
+      font-size: 13px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .contact-link:hover { border-color: var(--accent); color: var(--text); }
+
+    .contact-link-icon {
+      width: 30px; height: 30px;
+      background: rgba(59,130,246,0.1);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted2);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.15s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 2rem;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 640px) {
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+      .veille-stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hero-name { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Paul<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#accueil" class="active">Accueil</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#veille">Veille</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="accueil" style="position:relative;">
+  <div class="hero-tag">Disponible pour alternance · 2026</div>
+  <h1 class="hero-name">
+    LOSIO<br/>
+    <span class="accent">Paul</span>
+  </h1>
+  <p class="hero-sub">Étudiant en BTS SIO option SLAM · Passionné de développement web, d'infrastructure et d'IA générative · Paris, France</p>
+  <div class="hero-ctas">
+    <a href="#projets" class="btn-primary">Voir mes projets</a>
+    <a href="#contact" class="btn-outline">Me contacter</a>
+    <!-- Version bouton classique -->
+<a href="fichiers/tableaudesynthese.pdf" download="Tableau_Synthese_Paul_LOSIO.pdf" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
+  <i class="fa-solid fa-download"></i> Télécharger le tableau de synthèse
+</a>
+  </div>
+</section>
+
+<!-- ── À PROPOS ── -->
+<section id="apropos">
+  <p class="section-eyebrow">À propos</p>
+  <h2 class="section-title">Qui suis-je ?</h2>
+  <div class="section-divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Je suis LOSIO Paul, étudiant en 1ère année de BTS SIO option SLAM à H3 Hitema, Paris. Curieux et impliqué dans la gestion des systèmes et le développement logiciel, je m'intéresse particulièrement aux infrastructures modernes et à l'intelligence artificielle intégrée au SI.</p>
+      <p>À travers mes projets scolaires et personnels, je cherche à lier l'efficacité algorithmique à la rigueur de la gestion d'infrastructure réseau.</p>
+      <p>Je suis actuellement à la recherche d'une alternance pour septembre 2026 dans le domaine du développement web ou d'applications.</p>
+    </div>
+    <div class="skill-card">
+      <h4>LOSIO Paul</h4>
+      <p>BTS SIO SLAM — 1ère année</p>
+      <div class="about-info-row">
+        <div class="about-info-item"> Paris, France</div>
+        <div class="about-info-item"> H3 Hitema</div>
+        <div class="about-info-item"> Alternance 2026</div>
+        <div class="about-info-item"> losio.paul@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPÉTENCES ── -->
+<section id="competences">
+  <p class="section-eyebrow">Compétences</p>
+  <h2 class="section-title">Ce que je maîtrise</h2>
+  <div class="section-divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">🌐</div>
+        <h4>Front-end</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML5 / CSS3</span>
+        <span class="tag">Responsive Design</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">⚙️</div>
+        <h4>Back-end</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">PHP</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">🗄️</div>
+        <h4>Bases de données</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">PostgreSQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">🛠️</div>
+        <h4>Outils & méthodes</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Git & GitHub</span>
+        <span class="tag">VS Code</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">🤖</div>
+        <h4>IA & Pilotage</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">GitHub Copilot</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">🖥️</div>
+        <h4>Système & réseau</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Linux</span>
+        <span class="tag">Windows Server</span>
+        <span class="tag">Gestion de Parc</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJETS ── -->
+<section id="projets">
+  <p class="section-eyebrow">Projets</p>
+  <h2 class="section-title">Mes réalisations</h2>
+  <div class="section-divider"></div>
+  <div class="projects-grid">
+    
+    <!-- Projet 1 : Netkeep -->
+    <div class="project-card">
+      <div class="project-thumb" style="background: linear-gradient(135deg,#1e3a5f,#1e293b);">📋</div>
+      <div class="project-body">
+        <p class="project-type">Application Lourde / Web</p>
+        <h3>Netkeep</h3>
+        <p>Solution complète de gestion et d'inventaire de parc informatique. Permet le suivi du matériel, des logiciels, du réseau et l'attribution des équipements.</p>
+        <div class="project-footer">
+          <div class="project-stack">
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Gestion de Parc</span>
+          </div>
+          <a href="#" class="project-link">Détails →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projet 2 : Never -->
+    <div class="project-card">
+      <div class="project-thumb" style="background: linear-gradient(135deg,#2e1a2e,#1e293b);">🌐</div>
+      <div class="project-body">
+        <p class="project-type">Site internet</p>
+        <h3>Never</h3>
+        <p>Application de streaming musical dédiée aux artistes indépendants. Intégration d'un lecteur audio interactif.</p>
+        <div class="project-footer">
+          <div class="project-stack">
+            <span class="tag">HTML5 / CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Web Design</span>
+          </div>
+          <a href="#" class="project-link">Détails →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── VEILLE TECHNOLOGIQUE ── -->
+<section id="veille">
+  <p class="section-eyebrow">Veille technologique</p>
+  <h2 class="section-title">Mes travaux de recherche</h2>
+  <div class="section-divider"></div>
+  
+  <div class="card-custom" style="background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; max-width: 650px; margin: 0 auto;">
+    <div style="font-size: 40px; margin-bottom: 16px;">🤖</div>
+    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: var(--text); margin-bottom: 12px;">
+      L'IA Générative &amp; les Copilotes de Code
+    </h3>
+    <p style="color: var(--muted2); font-size: 14px; line-height: 1.6; margin-bottom: 24px;">
+      Dans le cadre des exigences du BTS SIO, je mène une étude approfondie sur l'impact des grands modèles de langage (LLMs) dans le quotidien du développeur SLAM, en analysant les gains de productivité ainsi que les nouveaux défis de sécurité et de conformité légale.
+    </p>
+    <a href="veille.html" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px; text-gradient: none;">
+      <i class="fa-solid fa-arrow-right-to-bracket"></i> Consulter ma veille complète
+    </a>
+  </div>
+</section>
+  
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <p class="section-eyebrow">Contact</p>
+  <h2 class="section-title">Travaillons ensemble</h2>
+  <div class="section-divider"></div>
+  <div class="contact-wrapper">
+    <div class="contact-intro">
+      <h3>Une question, une opportunité d'alternance ?</h3>
+      <p>Je suis ouvert à toute opportunité de stage ou d'alternance à partir de septembre 2026. N'hésitez pas à me contacter directement.</p>
+      <div class="contact-links">
+        <a href="mailto:losio.paul@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          losio.paul@gmail.com
+        </a>
+        <a href="#" class="contact-link">
+          <div class="contact-link-icon">💼</div>
+          linkedin.com/in/paullosio
+        </a>
+        <a href="#" class="contact-link">
+          <div class="contact-link-icon">🐙</div>
+          github.com/paullosio
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label for="name">Nom</label>
+        <input id="name" type="text" placeholder="Marie Dupont"/>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="marie@entreprise.fr"/>
+      </div>
+      <div class="form-group">
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="4" placeholder="Bonjour Paul, je vous contacte au sujet de…"></textarea>
+      </div>
+      <button class="btn-primary" onclick="handleSend()">Envoyer le message</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span>© 2026 LOSIO Paul — BTS SIO SLAM</span>
+  <span>Fait avec HTML, CSS & JS</span>
+</footer>
+
+<script>
+  // ── Nav active link on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // ── Fake form send ──
+  function handleSend() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('msg').value.trim();
+    if (!name || !email || !msg) {
+      alert('Merci de remplir tous les champs.');
+      return;
+    }
+    alert(`Message envoyé ! Merci ${name}, je reviendrai vers toi rapidement.`);
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('msg').value = '';
+  }
+</script>
+</body>
+</html>
