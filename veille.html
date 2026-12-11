@@ -25,136 +25,58 @@
             gap: 0.45rem;
         }
 
-        .problematique-box {
+        .why-box {
             background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(168, 85, 247, 0.08));
             border: 1px solid rgba(99, 102, 241, 0.3);
             border-left: 4px solid var(--primary);
             border-radius: 14px;
-            padding: 1.25rem 1.5rem;
+            padding: 1.15rem 1.4rem;
         }
 
-        .veille-step {
-            display: flex;
-            gap: 0.85rem;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-        }
-
-        .veille-step:last-child { margin-bottom: 0; }
-
-        .veille-step-num {
-            min-width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: rgba(99, 102, 241, 0.16);
-            border: 1px solid rgba(99, 102, 241, 0.35);
-            color: #c084fc;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 2px;
-        }
-
-        .veille-accordion .accordion-item {
-            background-color: var(--bg-card);
+        .pipeline-step {
+            position: relative;
+            background: rgba(255, 255, 255, 0.025);
             border: 1px solid var(--border-color);
-            margin-bottom: 1rem;
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+            margin-bottom: 0.85rem;
             transition: var(--transition-smooth);
         }
 
-        .veille-accordion .accordion-item:hover {
-            border-color: rgba(99, 102, 241, 0.35);
+        .pipeline-step:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            background: rgba(99, 102, 241, 0.05);
         }
 
-        .veille-accordion .accordion-button {
-            background-color: transparent;
-            color: var(--text-main);
-            font-weight: 600;
-            padding: 1.2rem 1.35rem;
-            gap: 0.75rem;
-        }
-
-        .veille-accordion .accordion-button:focus {
-            box-shadow: none;
-        }
-
-        .veille-accordion .accordion-button:not(.collapsed) {
-            background: linear-gradient(90deg, rgba(99, 102, 241, 0.14), rgba(168, 85, 247, 0.06));
-            color: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .veille-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            background: rgba(168, 85, 247, 0.15);
-            color: #d8b4fe;
-            border: 1px solid rgba(168, 85, 247, 0.3);
-            white-space: nowrap;
-        }
-
-        .veille-date {
+        .step-badge {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
-            color: #9ca3af;
-            margin-left: auto;
-            padding-right: 0.5rem;
-        }
-
-        .key-point-box {
-            background: rgba(11, 15, 25, 0.55);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 0.95rem 1.1rem;
-            margin: 0.9rem 0;
-        }
-
-        .key-point-box ul {
-            margin-bottom: 0;
-            padding-left: 1.2rem;
-        }
-
-        .key-point-box li {
-            margin-bottom: 0.45rem;
-        }
-
-        .key-point-box li:last-child {
-            margin-bottom: 0;
-        }
-
-        .veille-sources {
-            margin-top: 1rem;
-            padding-top: 0.85rem;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .source-pill {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
+            padding: 0.2rem 0.55rem;
             border-radius: 6px;
-            padding: 0.15rem 0.55rem;
-            font-size: 0.78rem;
-            color: #e5e7eb;
+            background: rgba(99, 102, 241, 0.18);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.35);
         }
 
-        .stat-mini-card {
-            background: rgba(255, 255, 255, 0.02);
+        .insight-card {
+            background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1rem;
-            text-align: center;
+            border-radius: 14px;
+            padding: 1.25rem;
             height: 100%;
+            transition: var(--transition-smooth);
+        }
+
+        .insight-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .takeaway-banner {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), rgba(99, 102, 241, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
         }
     </style>
 </head>
@@ -186,328 +108,146 @@
     <main class="py-5">
         <div class="container">
 
-            <!-- En-tête -->
-            <div class="text-center mb-5">
+            <!-- En-tête + Le "Pourquoi" -->
+            <div class="text-center mb-4">
                 <span class="veille-kicker mb-3">
-                    <i class="fa-solid fa-satellite-dish"></i> Épreuve E4 • BTS SIO Option SLAM • 2025–2026
+                    <i class="fa-solid fa-robot"></i> Veille Technologique • BTS SIO SLAM
                 </span>
-                <h1 class="display-5 fw-bold mb-3">
-                    Ma <span class="text-gradient">Veille Technologique</span>
+                <h1 class="display-5 fw-bold mb-2">
+                    L'IA Générative &amp; les <span class="text-gradient">Agents de Code</span>
                 </h1>
-                <p class="mx-auto mb-4" style="max-width: 720px; color: var(--text-muted);">
-                    Suivi continu des évolutions du développement logiciel : de la simple autocomplétion par IA aux agents autonomes,
-                    et leurs conséquences directes sur la cybersécurité, le droit et le métier de développeur.
+                <p class="mx-auto mb-4" style="max-width: 680px; color: var(--text-muted);">
+                    Comment les assistants de développement évoluent en 2025-2026 et redéfinissent la façon de concevoir, sécuriser et maintenir une application.
                 </p>
-
-                <!-- Problématique mise en avant pour l'oral -->
-                <div class="problematique-box text-start mx-auto" style="max-width: 860px;">
-                    <div class="d-flex align-items-center gap-2 mb-1">
-                        <i class="fa-solid fa-compass" style="color: var(--primary);"></i>
-                        <span class="mono-text small fw-bold text-uppercase" style="color: #a5b4fc;">Problématique de veille</span>
-                    </div>
-                    <p class="mb-0 text-white fw-medium" style="font-size: 1.05rem;">
-                        « Comment l'essor des agents IA de développement (2025-2026) transforme-t-il la productivité du développeur SLAM,
-                        et quelles nouvelles failles de sécurité et contraintes réglementaires (AI Act, RGPD) impose-t-il de maîtriser ? »
-                    </p>
-                </div>
             </div>
 
-            <div class="row g-4 align-items-start">
+            <!-- Le Pourquoi (accroche jury) -->
+            <div class="why-box mb-5">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="fa-solid fa-bullseye" style="color: var(--primary);"></i>
+                    <span class="mono-text small fw-bold text-uppercase" style="color: #a5b4fc;">Pourquoi ce sujet ?</span>
+                </div>
+                <p class="mb-0 text-white" style="line-height: 1.6;">
+                    En tant que développeur SLAM, j'utilise quotidiennement des outils d'assistance au code sur mes projets (école et entreprise).
+                    J'ai voulu mettre en place une veille structurée pour ne pas subir ces outils : comprendre jusqu'où les automatiser,
+                    mais surtout identifier les <strong>nouvelles failles de sécurité</strong> et les <strong>limites légales</strong> qu'ils introduisent.
+                </p>
+            </div>
 
-                <!-- ── Colonne gauche : Cadre, Outils & Méthodologie ── -->
-                <div class="col-lg-4">
-                    <div class="card-custom mb-4">
-                        <span class="mono-text small" style="color: #a5b4fc;">// MÉTHODOLOGIE</span>
-                        <h2 class="h5 fw-bold mt-1 mb-3">Organisation de ma veille</h2>
-                        <p class="small mb-4" style="color: var(--text-muted); line-height: 1.65;">
-                            En BTS SIO SLAM, la veille technologique permet d'anticiper les mutations des outils de production
-                            et d'éviter d'introduire des pratiques obsolètes ou vulnérables dans nos projets applicatifs.
+            <div class="row g-4 mb-4">
+
+                <!-- ── COLONNE GAUCHE : PROCESSUS D'AUTOMATISATION (Le cœur de l'évaluation) ── -->
+                <div class="col-lg-5">
+                    <div class="card-custom">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h2 class="h5 fw-bold mb-0">
+                                <i class="fa-solid fa-gears me-2" style="color: var(--primary);"></i>Mon Pipeline de Veille
+                            </h2>
+                            <span class="mono-text small" style="color: #c084fc;">Push &amp; Pull</span>
+                        </div>
+                        <p class="small mb-4" style="color: var(--text-muted);">
+                            Une démarche évolutive et automatisée, reproductible sur n'importe quelle technologie :
                         </p>
 
-                        <h3 class="h6 fw-bold mb-3 text-white">Sources &amp; Agrégateurs</h3>
-                        <div class="mb-4">
-                            <span class="skill-badge"><i class="fa-solid fa-rss" style="color: #f59e0b;"></i>Feedly (Flux RSS)</span>
-                            <span class="skill-badge"><i class="fa-brands fa-github"></i>GitHub Blog / Trends</span>
-                            <span class="skill-badge"><i class="fa-solid fa-shield-halved" style="color: #a5b4fc;"></i>CERT-FR / ANSSI</span>
-                            <span class="skill-badge"><i class="fa-solid fa-scale-balanced" style="color: #c084fc;"></i>CNIL</span>
+                        <!-- Étape 1 -->
+                        <div class="pipeline-step">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold text-white small">1. Phase initiale — Alertes ciblées</span>
+                                <span class="step-badge">Google Alerts</span>
+                            </div>
+                            <p class="small mb-0" style="color: var(--text-muted);">
+                                Création d'alertes mails automatiques sur des mots-clés précis (<em>"Copilot security"</em>, <em>"OWASP LLM"</em>, <em>"AI Act développeur"</em>) pour recevoir l'actu brute.
+                            </p>
                         </div>
 
-                        <hr style="border-color: var(--border-color);" class="my-4">
-
-                        <h3 class="h6 fw-bold mb-3 text-white">Processus en 4 étapes</h3>
-                        <div>
-                            <div class="veille-step">
-                                <span class="veille-step-num">01</span>
-                                <div>
-                                    <div class="small fw-semibold text-white">Collecte automatisée (Push)</div>
-                                    <div class="small" style="color: var(--text-muted);">Agrégation hebdomadaire via flux RSS spécialisés (GitHub, ANSSI, InfoQ) et alertes mots-clés.</div>
-                                </div>
+                        <!-- Étape 2 -->
+                        <div class="pipeline-step">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold text-white small">2. Centralisation — Flux RSS</span>
+                                <span class="step-badge">Feedly</span>
                             </div>
-                            <div class="veille-step">
-                                <span class="veille-step-num">02</span>
-                                <div>
-                                    <div class="small fw-semibold text-white">Tri &amp; Qualification</div>
-                                    <div class="small" style="color: var(--text-muted);">Élimination du bruit marketing pour ne garder que les évolutions techniques documentées et sourcées.</div>
-                                </div>
-                            </div>
-                            <div class="veille-step">
-                                <span class="veille-step-num">03</span>
-                                <div>
-                                    <div class="small fw-semibold text-white">Expérimentation pratique</div>
-                                    <div class="small" style="color: var(--text-muted);">Test des outils (VS Code, Copilot, Ollama en local) sur mes propres projets PHP / Python.</div>
-                                </div>
-                            </div>
-                            <div class="veille-step">
-                                <span class="veille-step-num">04</span>
-                                <div>
-                                    <div class="small fw-semibold text-white">Capitalisation</div>
-                                    <div class="small" style="color: var(--text-muted);">Rédaction de fiches synthétiques classées par thème (Technique, Sécurité, Juridique).</div>
-                                </div>
-                            </div>
+                            <p class="small mb-0" style="color: var(--text-muted);">
+                                Pour éviter la pollution par des articles grand public, bascule vers un agrégateur RSS regroupant uniquement des sources techniques fiables (GitHub Blog, ANSSI, CNIL, InfoQ).
+                            </p>
                         </div>
-                    </div>
 
-                    <!-- Encart Chrono rapide pour l'oral -->
-                    <div class="card-custom">
-                        <span class="mono-text small" style="color: #c084fc;">// REPÈRES CLÉS</span>
-                        <h3 class="h6 fw-bold mt-1 mb-3 text-white">Évolution observée</h3>
-                        <div class="timeline-container">
-                            <div class="timeline-item mb-3">
-                                <span class="mono-text small" style="color: #a5b4fc;">2022 – 2023</span>
-                                <div class="small fw-semibold text-white">Autocomplétion passive</div>
-                                <div class="small" style="color: var(--text-muted);">Suggestion ligne par ligne (Copilot v1, ChatGPT).</div>
+                        <!-- Étape 3 -->
+                        <div class="pipeline-step mb-0">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold text-white small">3. Tri &amp; Test en conditions réelles</span>
+                                <span class="step-badge">GitHub / Local</span>
                             </div>
-                            <div class="timeline-item mb-3">
-                                <span class="mono-text small" style="color: #a5b4fc;">2024 – 2025</span>
-                                <div class="small fw-semibold text-white">IDE natifs IA &amp; Contexte dépôt</div>
-                                <div class="small" style="color: var(--text-muted);">Édition multi-fichiers (Cursor, Windsurf) et standard MCP.</div>
-                            </div>
-                            <div class="timeline-item mb-0">
-                                <span class="mono-text small" style="color: #a5b4fc;">2026</span>
-                                <div class="small fw-semibold text-white">Agents autonomes &amp; Régulation</div>
-                                <div class="small" style="color: var(--text-muted);">Exécution de tâches complètes, tests auto et application de l'AI Act.</div>
-                            </div>
+                            <p class="small mb-0" style="color: var(--text-muted);">
+                                Filtrage hebdomadaire (15 min) des articles pertinents et expérimentation directe sur mes environnements (VS Code, modèles locaux Ollama) avant archivage.
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- ── Colonne droite : Synthèse approfondie (5 axes complets) ── -->
-                <div class="col-lg-8">
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                        <h2 class="h4 fw-bold mb-0">
-                            <i class="fa-solid fa-layer-group me-2" style="color: var(--primary);"></i>Dossiers d'analyse détaillés
-                        </h2>
-                        <span class="small mono-text" style="color: var(--text-muted);">5 thématiques • Cliquez pour dérouler</span>
+                <!-- ── COLONNE DROITE : CE QUE LA VEILLE A MIS EN ÉVIDENCE ── -->
+                <div class="col-lg-7">
+                    <h2 class="h5 fw-bold mb-3">
+                        <i class="fa-solid fa-magnifying-glass-chart me-2" style="color: var(--accent);"></i>Les 3 constats majeurs (2025–2026)
+                    </h2>
+
+                    <div class="row g-3">
+                        <!-- Constat 1 -->
+                        <div class="col-12">
+                            <div class="insight-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h3 class="h6 fw-bold text-white mb-0">
+                                        <span style="color: #a5b4fc;" class="mono-text me-2">01.</span>Passage aux Agents Autonomes &amp; protocole MCP
+                                    </h3>
+                                    <span class="badge bg-dark border border-secondary">Technique</span>
+                                </div>
+                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.6;">
+                                    On ne parle plus seulement d'autocomplétion ligne par ligne : des outils comme <strong class="text-white">Cursor</strong>,
+                                    <strong class="text-white">Copilot Agent</strong> ou <strong class="text-white">Claude Code</strong> modifient plusieurs fichiers,
+                                    lancent des tests et se connectent aux bases de données/API via le standard ouvert <strong class="text-white">MCP</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Constat 2 -->
+                        <div class="col-12">
+                            <div class="insight-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h3 class="h6 fw-bold text-white mb-0">
+                                        <span style="color: #f87171;" class="mono-text me-2">02.</span>Nouvelles failles : Slopsquatting &amp; Injection de prompts
+                                    </h3>
+                                    <span class="badge bg-dark border border-secondary">Cybersécurité</span>
+                                </div>
+                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.6;">
+                                    Outre les failles classiques (SQLi, XSS), l'OWASP alerte sur le <strong class="text-white">slopsquatting</strong>
+                                    (des attaquants publient de faux paquets npm/Composer portant le nom de bibliothèques inventées par l'IA) et le vol de fichiers <code>.env</code> via des prompts cachés.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Constat 3 -->
+                        <div class="col-12">
+                            <div class="insight-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h3 class="h6 fw-bold text-white mb-0">
+                                        <span style="color: #c084fc;" class="mono-text me-2">03.</span>Conformité RGPD, AI Act &amp; IA locale
+                                    </h3>
+                                    <span class="badge bg-dark border border-secondary">Juridique</span>
+                                </div>
+                                <p class="small mb-0" style="color: var(--text-muted); line-height: 1.6;">
+                                    Avec la CNIL et l'application de l'<strong class="text-white">AI Act européen (2026)</strong>, interdiction d'envoyer des données clients
+                                    ou du code sensible sur des LLM publics. Montée des alternatives souveraines (<strong class="text-white">Mistral / Codestral</strong>) et locales (<strong class="text-white">Ollama</strong>).
+                                </p>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="accordion veille-accordion" id="veilleAccordion">
-
-                        <!-- AXE 1 -->
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true">
-                                    <span class="veille-tag">AXE 01</span>
-                                    <span>Des copilotes aux agents autonomes &amp; protocole MCP</span>
-                                    <span class="veille-date d-none d-sm-inline">Technique</span>
-                                </button>
-                            </h3>
-                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#veilleAccordion">
-                                <div class="accordion-body" style="color: var(--text-muted); line-height: 1.7;">
-                                    <p>
-                                        Entre 2024 et 2026, les outils d'aide au développement ont changé d'échelle. On est passé de simples
-                                        assistants d'autocomplétion (qui prédisaient la ligne suivante) à de véritables <strong class="text-white">agents logiciels</strong>
-                                        capables de comprendre l'architecture complète d'un projet, de modifier plusieurs fichiers simultanément,
-                                        d'exécuter des commandes terminal et de corriger leurs propres erreurs après avoir lu les logs.
-                                    </p>
-
-                                    <div class="key-point-box">
-                                        <div class="small fw-bold text-white mb-2"><i class="fa-solid fa-microchip me-2" style="color: var(--primary);"></i>Ce qu'il faut retenir techniquement :</div>
-                                        <ul class="small">
-                                            <li><strong class="text-white">Éditeurs orientés agents :</strong> Des outils comme <strong class="text-white">Cursor</strong>, <strong class="text-white">GitHub Copilot Agent Mode</strong> ou <strong class="text-white">Claude Code</strong> planifient une fonctionnalité de bout en bout (contrôleur, modèle, vue, tests).</li>
-                                            <li><strong class="text-white">Standardisation avec MCP (Model Context Protocol) :</strong> Adopté massivement depuis 2025, ce protocole ouvert permet de connecter un LLM de façon standardisée à une base de données locale, à GitHub, à Docker ou à une documentation interne sans bricoler d'API spécifique.</li>
-                                            <li><strong class="text-white">Apport concret en SLAM :</strong> Accélération forte sur la génération de jeux d'essais, l'écriture de tests unitaires (PHPUnit, Pytest), la migration de code legacy et le débogage SQL.</li>
-                                        </ul>
-                                    </div>
-
-                                    <div class="veille-sources">
-                                        <strong class="text-white">Sources :</strong>
-                                        <span class="source-pill">GitHub Blog (Copilot Agent)</span>
-                                        <span class="source-pill">Anthropic MCP Docs</span>
-                                        <span class="source-pill">InfoQ Architecture</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- AXE 2 -->
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
-                                    <span class="veille-tag">AXE 02</span>
-                                    <span>Cybersécurité : failles de code, slopsquatting et prompt injection</span>
-                                    <span class="veille-date d-none d-sm-inline">Sécurité</span>
-                                </button>
-                            </h3>
-                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#veilleAccordion">
-                                <div class="accordion-body" style="color: var(--text-muted); line-height: 1.7;">
-                                    <p>
-                                        Les études de sécurité (notamment Stanford et OWASP) montrent qu'un développeur qui accepte sans recul le code généré
-                                        par une IA introduit statistiquement davantage de vulnérabilités tout en ayant un faux sentiment de confiance.
-                                        En 2025-2026, de nouvelles surfaces d'attaque liées aux agents sont apparues.
-                                    </p>
-
-                                    <div class="key-point-box">
-                                        <div class="small fw-bold text-white mb-2"><i class="fa-solid fa-shield-virus me-2" style="color: #f87171;"></i>Les 3 risques majeurs identifiés :</div>
-                                        <ul class="small">
-                                            <li><strong class="text-white">Failles applicatives classiques (OWASP Top 10) :</strong> Requêtes SQL concaténées au lieu de requêtes préparées PDO, absence d'échappement XSS, gestion naïve des sessions ou clés secrètes codées en dur.</li>
-                                            <li><strong class="text-white">Le « Slopsquatting » (attaque Supply Chain) :</strong> Lorsqu'un LLM hallucine le nom d'une bibliothèque inexistante (npm, pip, Composer), des attaquants publient un paquet malveillant portant exactement ce nom pour piéger ceux qui lancent l'installation sans vérifier.</li>
-                                            <li><strong class="text-white">L'injection de prompt indirecte :</strong> Un agent qui lit une issue GitHub ou une page web piégée peut exécuter des instructions cachées (exfiltration de variables d'environnement <code>.env</code>).</li>
-                                        </ul>
-                                    </div>
-
-                                    <p class="small mb-0">
-                                        <strong class="text-white">Parade DevSecOps :</strong> Revue de code humaine systématique, utilisation de linters/SAST (SonarQube, PHPStan) dans la CI/CD et vérification manuelle des dépendances avant tout <code>composer require</code> ou <code>npm install</code>.
-                                    </p>
-
-                                    <div class="veille-sources">
-                                        <strong class="text-white">Sources :</strong>
-                                        <span class="source-pill">OWASP Top 10 for LLM (2025)</span>
-                                        <span class="source-pill">ANSSI — Recommandations IA générative</span>
-                                        <span class="source-pill">Rapports CVE / Snyk</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- AXE 3 -->
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
-                                    <span class="veille-tag">AXE 03</span>
-                                    <span>Cadre juridique : RGPD, propriété intellectuelle et AI Act (2026)</span>
-                                    <span class="veille-date d-none d-sm-inline">Juridique</span>
-                                </button>
-                            </h3>
-                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#veilleAccordion">
-                                <div class="accordion-body" style="color: var(--text-muted); line-height: 1.7;">
-                                    <p>
-                                        L'utilisation d'outils d'IA en entreprise ne peut pas se faire de façon sauvage (« Shadow AI »).
-                                        Le développeur doit respecter à la fois la protection des données personnelles et le nouveau cadre réglementaire européen.
-                                    </p>
-
-                                    <div class="key-point-box">
-                                        <div class="small fw-bold text-white mb-2"><i class="fa-solid fa-gavel me-2" style="color: #c084fc;"></i>Points de vigilance réglementaires :</div>
-                                        <ul class="small">
-                                            <li><strong class="text-white">Fuite de données &amp; RGPD :</strong> Copier-coller un dump SQL contenant des noms ou emails clients dans un prompt public constitue une violation de données. La CNIL impose d'utiliser des comptes entreprises avec clause de non-réentraînement (« Zero Data Retention »).</li>
-                                            <li><strong class="text-white">Entrée en vigueur de l'AI Act européen (2025-2026) :</strong> Le règlement européen classe les systèmes d'IA par niveau de risque, impose des obligations de transparence sur les modèles génératifs (GPAI) et interdit certaines pratiques à risque inacceptable.</li>
-                                            <li><strong class="text-white">Licences Open Source :</strong> Un modèle entraîné sur des dépôts publics peut reproduire des portions de code sous licence restrictive (comme GPL), créant un risque juridique si le code est intégré dans un logiciel propriétaire.</li>
-                                        </ul>
-                                    </div>
-
-                                    <div class="veille-sources">
-                                        <strong class="text-white">Sources :</strong>
-                                        <span class="source-pill">CNIL — Fiches pratiques IA</span>
-                                        <span class="source-pill">Règlement (UE) 2024/1689 (AI Act)</span>
-                                        <span class="source-pill">LegalTech / Next.ink</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- AXE 4 -->
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
-                                    <span class="veille-tag">AXE 04</span>
-                                    <span>IA locale, modèles ouverts et sobriété numérique</span>
-                                    <span class="veille-date d-none d-sm-inline">Infrastructure</span>
-                                </button>
-                            </h3>
-                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#veilleAccordion">
-                                <div class="accordion-body" style="color: var(--text-muted); line-height: 1.7;">
-                                    <p>
-                                        Face aux coûts des abonnements cloud, aux enjeux de souveraineté numérique et à l'empreinte carbone
-                                        des grands datacenters, une forte tendance consiste à exécuter des modèles plus légers et spécialisés
-                                        (<strong class="text-white">SLM — Small Language Models</strong>) directement sur le poste de travail ou sur un serveur interne.
-                                    </p>
-
-                                    <div class="key-point-box">
-                                        <div class="small fw-bold text-white mb-2"><i class="fa-solid fa-server me-2" style="color: #38bdf8;"></i>Alternatives souveraines et locales :</div>
-                                        <ul class="small">
-                                            <li><strong class="text-white">Modèles spécialisés code :</strong> Des modèles comme <strong class="text-white">Codestral (Mistral AI)</strong> ou <strong class="text-white">Qwen-Coder</strong> offrent d'excellentes performances en complétion et refactoring tout en étant hébergeables en Europe ou sur site.</li>
-                                            <li><strong class="text-white">Exécution locale via Ollama :</strong> Permet de faire tourner un assistant de code hors-ligne sur une machine développeur, garantissant une confidentialité totale du code source (aucun flux sortant).</li>
-                                            <li><strong class="text-white">Impact environnemental :</strong> Choisir un modèle ciblé de 7B ou 14B paramètres pour une tâche simple consomme nettement moins d'énergie qu'un modèle géant généraliste.</li>
-                                        </ul>
-                                    </div>
-
-                                    <div class="veille-sources">
-                                        <strong class="text-white">Sources :</strong>
-                                        <span class="source-pill">Mistral AI Blog</span>
-                                        <span class="source-pill">Ollama Documentation</span>
-                                        <span class="source-pill">GreenIT.fr</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- AXE 5 -->
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
-                                    <span class="veille-tag">AXE 05</span>
-                                    <span>Bilan : quel avenir pour le développeur junior en BTS SIO ?</span>
-                                    <span class="veille-date d-none d-sm-inline">Métier</span>
-                                </button>
-                            </h3>
-                            <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#veilleAccordion">
-                                <div class="accordion-body" style="color: var(--text-muted); line-height: 1.7;">
-                                    <p>
-                                        Les enquêtes annuelles auprès des développeurs (Stack Overflow, JetBrains) montrent que plus de 80 %
-                                        des professionnels utilisent désormais un outil IA au quotidien, mais que la confiance aveugle dans les réponses
-                                        générées reste minoritaire.
-                                    </p>
-
-                                    <div class="key-point-box">
-                                        <div class="small fw-bold text-white mb-2"><i class="fa-solid fa-user-check me-2" style="color: #34d399;"></i>Ce qui fait la différence sur le marché :</div>
-                                        <ul class="small">
-                                            <li><strong class="text-white">De « pisseur de code » à concepteur / vérificateur :</strong> Savoir écrire une boucle n'est plus suffisant ; l'entreprise attend d'un technicien SLAM qu'il sache modéliser une base de données (MCD/MLD), concevoir une architecture propre (MVC) et rédiger un cahier des charges précis.</li>
-                                            <li><strong class="text-white">Maîtrise du débogage et de la lecture de code :</strong> Corriger du code généré par une IA demande souvent un meilleur niveau technique que de l'écrire soi-même, sous peine d'accumuler de la dette technique (« vibe coding » non maîtrisé).</li>
-                                        </ul>
-                                    </div>
-
-                                    <p class="small mb-0 text-white fw-medium">
-                                        Conclusion pour mon parcours : l'IA est un levier d'apprentissage et de productivité puissant,
-                                        mais les fondamentaux enseignés en BTS SIO (algorithmique, SQL, sécurité, POO) restent indispensables
-                                        pour garder le contrôle technique.
-                                    </p>
-
-                                    <div class="veille-sources">
-                                        <strong class="text-white">Sources :</strong>
-                                        <span class="source-pill">Stack Overflow Developer Survey</span>
-                                        <span class="source-pill">JetBrains State of Developer Ecosystem</span>
-                                        <span class="source-pill">Référentiel BTS SIO SLAM</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div><!-- /accordion -->
                 </div>
 
             </div>
-        </div>
-    </main>
 
-    <!-- ===== FOOTER ===== -->
-    <footer>
-        <div class="container text-center" style="color: var(--text-muted);">
-            <p class="mb-2">© 2026 — Ranya SIO. Tous droits réservés.</p>
-            <p class="small mb-0" style="color: #6b7280;">Créé dans le cadre de la préparation au BTS SIO option SLAM</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
-    <script>setActiveNav('nav-veille');</script>
-</body>
-</html>
+            <!-- ── BANDEAU DE CONCLUSION : CE QUE J'AI APPRIS (Pour finir tes 2 min) ── -->
+            <div class="takeaway-banner">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="fa-solid fa-graduation-cap" style="color: #34d399;"></i>
+                    <span class="mono-text small fw-bold text-uppercase" style="color: #34d399;">Ce que j'ai appris &amp; appliqué</span>
+                </div>
+                <p class="mb-0 text-white small" style="line-height:
